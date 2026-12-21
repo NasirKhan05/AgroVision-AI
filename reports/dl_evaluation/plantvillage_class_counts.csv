@@ -1,0 +1,21 @@
+Split,Class,Images
+train,Bacterial_spot,1691
+train,Early_blight,785
+train,healthy,1261
+train,Late_blight,1534
+train,Leaf_Mold,780
+train,Septoria_leaf_spot,1434
+train,Spider_mites Two-spotted_spider_mite,1356
+train,Target_Spot,1116
+train,Tomato_mosaic_virus,307
+train,Tomato_Yellow_Leaf_Curl_Virus,4257
+test,Bacterial_spot,436
+test,Early_blight,215
+test,healthy,330
+test,Late_blight,375
+test,Leaf_Mold,172
+test,Septoria_leaf_spot,337
+test,Spider_mites Two-spotted_spider_mite,320
+test,Target_Spot,288
+test,Tomato_mosaic_virus,66
+test,Tomato_Yellow_Leaf_Curl_Virus,1100
