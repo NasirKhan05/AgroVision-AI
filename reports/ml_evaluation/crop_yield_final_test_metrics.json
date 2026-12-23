@@ -1,0 +1,28 @@
+{
+    "model": "RandomForestRegressor",
+    "evaluation_period": "2010-2013",
+    "test_records": 5009,
+    "overall_metrics": {
+        "MAE": 10604.114964283113,
+        "RMSE": 20884.905705867575,
+        "R2": 0.9522036500641143,
+        "records": 5009
+    },
+    "subgroup_metrics": [
+        {
+            "MAE": 10439.487260498787,
+            "RMSE": 20376.1732828849,
+            "R2": 0.9545728173830476,
+            "records": 4981,
+            "area_group": "Known Area"
+        },
+        {
+            "MAE": 39890.20755534483,
+            "RMSE": 64577.87030749705,
+            "R2": 0.32977118757873247,
+            "records": 28,
+            "area_group": "Unseen Area"
+        }
+    ],
+    "note": "The test dataset was previously used for exploratory benchmarking. These results are reported as final evaluation of the selected refitted model, not as a completely untouched test result."
+}

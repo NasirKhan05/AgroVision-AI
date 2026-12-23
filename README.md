@@ -1,164 +1,171 @@
-# AgroVision AI
+# AgroVision AI — Intelligent Crop & Plant Disease Analysis
 
-### Intelligent Crop Yield Prediction & Plant Disease Detection
+AgroVision AI is an end-to-end Artificial Intelligence project combining Machine Learning and Deep Learning for agricultural analysis.
 
-AgroVision AI is a Machine Learning and Deep Learning project designed to explore two important agricultural challenges: crop yield prediction and plant leaf disease classification.
+It provides two primary AI capabilities:
 
-The project combines traditional machine learning techniques with deep learning and computer vision to develop an intelligent agricultural support system.
+- Tomato leaf disease classification using Deep Learning.
+- Crop yield prediction using Machine Learning.
 
-## Project Status
+An interactive Streamlit dashboard brings together predictions, model comparisons, and evaluation analytics.
 
-**Currently in Development**
+## Key Features
 
-- Initial plant disease classification experiments using Custom CNN and MobileNetV2 are complete.
-- Crop yield model development is in progress.
-- MobileNetV2 fine-tuning is planned.
-- Streamlit application integration is in progress.
+### 1. Tomato Disease Detection — Deep Learning
 
-## Project Objectives
+- Classifies tomato leaf images into 10 disease and healthy-leaf categories.
+- Uses pretrained MobileNetV2 transfer learning.
+- Includes a custom CNN for performance comparison.
+- Fine-tunes MobileNetV2 to improve classification performance.
+- Displays predicted classes and confidence scores.
 
-- Predict agricultural crop yield using environmental and agricultural features.
-- Identify tomato leaf diseases using deep learning and image classification.
-- Compare a custom CNN with a pretrained MobileNetV2 model.
-- Evaluate model performance using appropriate classification and regression metrics.
-- Develop an interactive application for presenting predictions and results.
+### 2. Crop Yield Prediction — Machine Learning
 
-## Project Modules
+- Uses a Random Forest regression model.
+- Predicts crop yield using:
+  - Crop type
+  - Geographical area
+  - Year
+  - Average rainfall
+  - Pesticide usage
+  - Average temperature
+- Displays results in hg/ha and tonnes/ha.
 
-### 1. Crop Yield Prediction
+### 3. Model Analytics Dashboard
 
-A Machine Learning module that predicts crop yield using historical agricultural and environmental information.
+- Deep Learning model comparison.
+- Classification report and confusion matrix.
+- Training and fine-tuning history.
+- Actual vs. predicted crop yield analysis.
+- Prediction error distribution.
+- Known-area vs. unseen-area evaluation.
 
-**Dataset:** Crop Yield Dataset (`yield_df.csv`)
+## Model Performance
 
-**Target variable:** `hg/ha_yield`
+### Deep Learning — Tomato Disease Classification
 
-**Input features:**
-- Area
-- Crop type
-- Year
-- Average rainfall
-- Pesticide usage
-- Average temperature
+Fine-tuned MobileNetV2 was evaluated on 3,639 test images across 10 tomato classes.
 
-**Planned algorithms:**
-- Linear Regression
-- Decision Tree Regressor
-- Random Forest Regressor
-- Gradient Boosting Regressor
-
-**Evaluation metrics:**
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-- R-squared (R²)
-
-### 2. Plant Disease Detection
-
-A Deep Learning module that classifies tomato leaf images into 10 categories using image classification models.
-
-**Dataset:** PlantVillage Tomato Subset
-
-**Image input size:** 128 × 128 pixels
-
-**Classes:**
-1. Bacterial Spot
-2. Early Blight
-3. Late Blight
-4. Leaf Mold
-5. Septoria Leaf Spot
-6. Spider Mites
-7. Target Spot
-8. Yellow Leaf Curl Virus
-9. Tomato Mosaic Virus
-10. Healthy
-
-**Models:**
-- Custom Convolutional Neural Network (CNN)
-- MobileNetV2 Transfer Learning
-
-## Deep Learning Results
-
-### Custom CNN — Test Results
-
-| Metric | Score |
+| Metric | Result |
 |---|---:|
-| Accuracy | 81.64% |
-| Macro Precision | 80.19% |
-| Macro Recall | 80.25% |
-| Macro F1-Score | 78.50% |
-| Weighted F1-Score | 81.91% |
+| Test Accuracy | 92.20% |
+| Macro Precision | 91.04% |
+| Macro Recall | 90.55% |
+| Macro F1-score | 90.30% |
+| Weighted F1-score | 92.17% |
+| Test Images | 3,639 |
 
-**Evaluation plots:**
+**Model comparison**
 
-![CNN Accuracy](reports/dl_evaluation/cnn_accuracy.png)
+| Model | Test Accuracy | Macro F1 |
+|---|---:|---:|
+| Custom CNN | 81.64% | 78.50% |
+| Fine-tuned MobileNetV2 | 92.20% | 90.30% |
 
-![CNN Loss](reports/dl_evaluation/cnn_loss.png)
+### Machine Learning — Crop Yield Prediction
 
-![CNN Confusion Matrix](reports/dl_evaluation/cnn_confusion_matrix.png)
+The final Random Forest model was evaluated on 5,009 records from the 2010–2013 evaluation period.
 
-### MobileNetV2 — Validation Results
-
-| Metric | Score |
+| Metric | Result |
 |---|---:|
-| Accuracy | 90.50% |
-| Macro Precision | 88.12% |
-| Macro Recall | 89.00% |
-| Macro F1-Score | 88.23% |
-| Weighted F1-Score | 90.57% |
+| R² Score | 0.9522 |
+| MAE | 10,604.11 hg/ha |
+| RMSE | 20,884.91 hg/ha |
+| Test Records | 5,009 |
 
-**Evaluation plots:**
+**Known vs. unseen geographical areas**
 
-![MobileNetV2 Accuracy](reports/dl_evaluation/mobilenetv2_accuracy.png)
+| Area Group | Records | MAE (hg/ha) | R² |
+|---|---:|---:|---:|
+| Known Areas | 4,981 | 10,439.49 | 0.9546 |
+| Unseen Area (Sudan) | 28 | 39,890.21 | 0.3298 |
 
-![MobileNetV2 Loss](reports/dl_evaluation/mobilenetv2_loss.png)
+The results show that generalization to unseen geographical areas is more challenging.
 
-![MobileNetV2 Validation Confusion Matrix](reports/dl_evaluation/mobilenetv2_validation_confusion_matrix.png)
+**Evaluation note:** The crop-yield test dataset was previously used for exploratory model benchmarking. These results should not be interpreted as coming from a completely untouched test set.
 
-**Note:** The Custom CNN metrics are from the test set, whereas MobileNetV2 metrics are from the validation set. They should not be treated as a direct test-set comparison. Final model selection and test evaluation are pending.
-
-## Technology Stack
+## Technologies Used
 
 | Category | Technologies |
 |---|---|
-| Programming Language | Python |
-| Data Processing | NumPy, Pandas |
-| Machine Learning | Scikit-learn |
+| Programming | Python |
 | Deep Learning | TensorFlow, Keras |
-| Computer Vision | OpenCV, Pillow |
+| Computer Vision | MobileNetV2, CNN |
+| Machine Learning | Scikit-learn, Random Forest |
+| Data Processing | Pandas, NumPy |
 | Visualization | Matplotlib, Seaborn, Plotly |
-| Application | Streamlit |
+| Web Application | Streamlit |
+| Model Storage | Keras, Joblib |
 | Version Control | Git, GitHub |
+
+## Project Architecture
+
+```text
+                    AgroVision AI
+                          |
+             +------------+------------+
+             |            |            |
+        Disease       Crop Yield    Model
+        Detection     Prediction   Analytics
+             |            |            |
+        Input Image   Input Data   Saved Reports
+             |            |            |
+        Image          Random      Metrics and
+     Preprocessing     Forest      Visualizations
+             |            |
+       MobileNetV2    Predicted Yield
+             |            |
+       Disease Class  Yield Estimate
+             |            |
+             +------------+------------+
+                          |
+                   Streamlit Interface
+```
 
 ## Project Structure
 
 ```text
 AgroVision-AI/
 |
-|-- app/
-|-- data/
-|   |-- raw/
-|   |-- processed/
+├── app/
+│   ├── app.py
+│   ├── utils.py
+│   └── pages/
+│       ├── 1_Disease_Detection.py
+│       ├── 2_Crop_Yield_Prediction.py
+│       └── 3_Model_Analytics.py
 |
-|-- models/
+├── assets/
+│   ├── styles.css
+│   └── screenshots/
+│       ├── dashboard.png
+│       ├── disease_detection.png
+│       ├── crop_yield_prediction.png
+│       └── model_analytics.png
 |
-|-- notebooks/
+├── data/
+│   ├── raw/
+│   └── processed/
 |
-|-- reports/
-|   |-- ml_evaluation/
-|   |-- dl_evaluation/
+├── models/
+│   └── crop_yield/
 |
-|-- src/
-|   |-- preprocessing/
-|   |-- ml/
-|   |-- dl/
+├── notebooks/
+├── reports/
+│   ├── dl_evaluation/
+│   └── ml_evaluation/
 |
-|-- tests/
+├── src/
+│   ├── dl/
+│   ├── ml/
+│   └── preprocessing/
 |
-|-- requirements.txt
-|-- .gitignore
-|-- README.md
+├── .gitignore
+├── requirements.txt
+└── README.md
 ```
+
+Large datasets and trained model binaries are excluded from GitHub and must be provided separately.
 
 ## Installation and Setup
 
@@ -177,7 +184,7 @@ python -m venv venv
 
 ### 3. Activate the environment
 
-For Windows PowerShell:
+Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
@@ -186,42 +193,75 @@ For Windows PowerShell:
 ### 4. Install dependencies
 
 ```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 5. Prepare the datasets
+### 5. Prepare datasets and models
 
-Download the required datasets and follow the preprocessing instructions in the source scripts.
+The datasets and trained model files are excluded from the repository.
 
-**Dataset sources:**
-- [PlantVillage Dataset](https://huggingface.co/datasets/mohanty/PlantVillage)
-- [Kaggle Datasets](https://www.kaggle.com/datasets)
+Obtain the required datasets and model artifacts separately, then place them in the expected project directories. Follow the paths and filenames used by the application source code.
 
-Raw datasets and trained model checkpoints are excluded from this Git repository because of their size.
+The application cannot perform predictions until the required model files and data are available.
+
+### 6. Run the application
+
+```bash
+python -m streamlit run app/app.py
+```
+
+Open the local URL displayed in your terminal, normally:
+
+`http://localhost:8501`
+
+## Application Screenshots
+
+### Main Dashboard
+
+![AgroVision AI Dashboard](assets/screenshots/dashboard.png)
+
+### Tomato Disease Detection
+
+![Disease Detection](assets/screenshots/disease_detection.png)
+
+### Crop Yield Prediction
+
+![Crop Yield Prediction](assets/screenshots/crop_yield_prediction.png)
+
+### Model Analytics
+
+![Model Analytics](assets/screenshots/model_analytics.png)
 
 ## Limitations
 
-- PlantVillage images are controlled dataset images and may not represent every real-world field condition.
-- Leaf-group metadata is incomplete, so complete sample-level independence across dataset splits cannot be guaranteed.
-- Validation accuracy does not guarantee real-world performance.
-- Crop yield predictions depend on the quality and coverage of historical data.
-- Model predictions should be treated as decision-support information, not definitive agricultural diagnoses.
+- Disease classification is limited to the 10 categories represented in the training dataset.
+- Real-world predictions may be affected by lighting, image quality, background, and domain differences.
+- A high confidence score does not guarantee a correct classification.
+- Crop-yield predictions depend on the quality and coverage of historical agricultural data.
+- Performance on unseen geographical areas can be significantly lower.
+- This is an experimental agricultural decision-support project, not a substitute for professional agricultural assessment.
 
 ## Future Improvements
 
-- Complete crop yield model training and evaluation.
-- Fine-tune MobileNetV2 and select the final model.
-- Perform final evaluation on the held-out test dataset.
-- Integrate both prediction modules into a Streamlit application.
-- Improve model performance and real-world generalization.
-- Deploy the application.
+- Expand disease detection to additional crops.
+- Improve generalization using diverse real-world agricultural images.
+- Explore advanced CNN architectures and model optimization.
+- Improve crop-yield generalization across unseen regions.
+- Integrate live weather and environmental data.
+- Deploy the application as a cloud-hosted agricultural AI platform.
+- Add explainable AI techniques for model interpretability.
 
 ## Author
 
 **Nasir Khan**
 
-AI/ML Engineer | Python | Machine Learning | Deep Learning | Computer Vision
+AI/ML Engineer | Python | Machine Learning | Deep Learning | NLP
 
 - GitHub: [NasirKhan05](https://github.com/NasirKhan05)
 - LinkedIn: [Nasir Khan](https://www.linkedin.com/in/nasir-khan-99256b338/)
+
+---
+
+If you find this project interesting, consider giving the repository a star!
+
+**AgroVision AI — Bringing Artificial Intelligence to Agriculture.**

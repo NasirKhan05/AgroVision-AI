@@ -1,4 +1,4 @@
-# Virtual environment
+# Virtual environments
 venv/
 .venv/
 
@@ -6,10 +6,15 @@ venv/
 data/raw/
 data/processed/
 
-# Model checkpoints
+# Trained models and checkpoints
 models/*.keras
 models/*.h5
 models/*.weights.h5
+models/**/*.keras
+models/**/*.h5
+models/**/*.weights.h5
+models/**/*.joblib
+models/*.joblib
 
 # Python cache
 __pycache__/
@@ -20,7 +25,9 @@ __pycache__/
 
 # Environment variables
 .env
+.env.*
 
-# OS files
+# OS and editor files
 .DS_Store
 Thumbs.db
+.vscode/

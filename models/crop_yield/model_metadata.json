@@ -1,0 +1,26 @@
+{
+    "model_name": "Random Forest Regressor",
+    "training_samples": 23233,
+    "training_period": "1990-2009",
+    "features": [
+        "Area",
+        "Item",
+        "Year",
+        "average_rain_fall_mm_per_year",
+        "pesticides_tonnes",
+        "avg_temp"
+    ],
+    "target": "hg/ha_yield",
+    "parameters": {
+        "n_estimators": 150,
+        "max_depth": 25,
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "random_state": 42
+    },
+    "validation_results": {
+        "MAE": 8707.0618,
+        "RMSE": 17000.001,
+        "R2": 0.9659
+    }
+}

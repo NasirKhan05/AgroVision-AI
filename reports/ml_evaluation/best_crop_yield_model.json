@@ -1,0 +1,14 @@
+{
+    "best_model": "Random Forest",
+    "selection_metric": "RMSE",
+    "test_period": "2010-2013",
+    "training_period": "1990-2009",
+    "test_samples": 5009,
+    "metrics": {
+        "Model": "Random Forest",
+        "MAE": 10604.114964283113,
+        "MSE": 436179286.34298,
+        "RMSE": 20884.905705867575,
+        "R2": 0.9522036500641143
+    }
+}

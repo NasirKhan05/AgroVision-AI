@@ -1,0 +1,11 @@
+Actual Class,Predicted Class,Confidence (%),Correct,Image
+Bacterial spot,Bacterial spot,72.28,True,00416648-be6e-4bd4-bc8d-82f43f8a7240___GCREC_Bact.Sp 3110.JPG
+Early blight,Septoria leaf spot,54.72,False,0012b9d2-2130-4a06-a834-b1f3af34f57e___RS_Erly.B 8389.JPG
+healthy,healthy,99.91,True,00bce074-967b-4d50-967a-31fdaa35e688___RS_HL 0223.JPG
+Late blight,Spider mites Two-spotted spider mite,64.42,False,005e3b43-9050-47da-9498-f9ecdcc703b3___RS_Late.B 5104.JPG
+Leaf Mold,Leaf Mold,51.32,True,02415b3d-2ba8-4654-8398-a480ad901bbf___Crnl_L.Mold 8645.JPG
+Septoria leaf spot,Septoria leaf spot,99.99,True,006c018a-bb21-4a24-b1ff-d8b2864a7354___Matt.S_CG 6192.JPG
+Spider mites Two-spotted spider mite,Spider mites Two-spotted spider mite,99.84,True,003b7929-a364-4e74-be1c-37c4c0a6ec63___Com.G_SpM_FL 1414.JPG
+Target Spot,Target Spot,83.48,True,002213fb-b620-4593-b9ac-6a6cc119b100___Com.G_TgS_FL 8360.JPG
+Tomato mosaic virus,Tomato mosaic virus,96.18,True,01b32f27-2b9b-4961-805b-8066bf4d90f1___PSU_CG 2417.JPG
+Tomato Yellow Leaf Curl Virus,Tomato Yellow Leaf Curl Virus,100.0,True,004273e3-e283-4ec6-b597-d0de1bfbc590___YLCV_GCREC 2434.JPG

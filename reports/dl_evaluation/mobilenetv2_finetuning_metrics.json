@@ -1,0 +1,6 @@
+{
+    "validation_loss": 0.21798843145370483,
+    "validation_accuracy": 0.9261128902435303,
+    "validation_images": 2179,
+    "model": "MobileNetV2 Fine-Tuned"
+}

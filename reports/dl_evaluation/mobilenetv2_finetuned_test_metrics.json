@@ -1,0 +1,12 @@
+{
+    "model": "MobileNetV2 Fine-Tuned",
+    "accuracy": 0.9219565814784282,
+    "macro_precision": 0.9103894841150473,
+    "macro_recall": 0.9055049548016092,
+    "macro_f1": 0.9029706102522471,
+    "weighted_precision": 0.9283380931442199,
+    "weighted_recall": 0.9219565814784282,
+    "weighted_f1": 0.9216604832521613,
+    "test_images": 3639,
+    "num_classes": 10
+}

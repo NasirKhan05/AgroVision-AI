@@ -1,26 +1,27 @@
+# AgroVision AI Dependencies
 
 # Data manipulation
-numpy
-pandas
+numpy==2.5.5
+pandas==3.1.2
 
 # Data visualization
 matplotlib
 seaborn
-plotly
+plotly==7.2.0
 
 # Machine Learning
-scikit-learn
+scikit-learn==1.10.0
 joblib
 
 # Deep Learning
-tensorflow
+tensorflow==2.22.0
 
 # Computer Vision
 opencv-python
 Pillow
 
 # Application
-streamlit
+streamlit==1.68.0
 
 # Development
 jupyter
