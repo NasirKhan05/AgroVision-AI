@@ -1,16 +1,25 @@
-
 from pathlib import Path
+import sys
 
 import joblib
 import pandas as pd
 
-
-# Project paths
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
-MODEL_PATH = ROOT_DIR / "models" / "crop_yield" / "best_crop_yield_model.joblib"
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
-TRAIN_PATH = ROOT_DIR / "data" / "processed" / "crop_yield" / "train.csv"
+from src.model_assets import get_asset_path
+
+MODEL_PATH = get_asset_path(
+    "best_crop_yield_model.joblib",
+    ROOT_DIR / "models" / "crop_yield" / "best_crop_yield_model.joblib",
+)
+
+TRAIN_PATH = get_asset_path(
+    "train.csv",
+    ROOT_DIR / "data" / "processed" / "crop_yield" / "train.csv",
+)
 
 
 # Load trained model

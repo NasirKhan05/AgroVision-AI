@@ -8,28 +8,22 @@ import streamlit as st
 import tensorflow as tf
 from PIL import Image, UnidentifiedImageError
 
-
-# --------------------------------------------------
-# PATHS AND CONFIGURATION
-# --------------------------------------------------
-
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
-MODEL_PATH = (
-    ROOT_DIR / "models" / "best_mobilenetv2_finetuned.keras"
+from src.model_assets import get_asset_path
+
+MODEL_PATH = get_asset_path(
+    "best_mobilenetv2_finetuned.keras",
+    ROOT_DIR / "models" / "best_mobilenetv2_finetuned.keras",
 )
 
-CLASS_MAPPING_PATH = (
-    ROOT_DIR
-    / "data"
-    / "processed"
-    / "plantvillage"
-    / "class_mapping.json"
+CLASS_MAPPING_PATH = get_asset_path(
+    "class_mapping.json",
+    ROOT_DIR / "data" / "processed" / "plantvillage" / "class_mapping.json",
 )
 
 IMAGE_SIZE = (128, 128)
 EXPECTED_CLASSES = 10
-
 
 # --------------------------------------------------
 # PAGE CONFIGURATION

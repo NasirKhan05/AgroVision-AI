@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import json
 import sys
@@ -7,18 +6,21 @@ import numpy as np
 import tensorflow as tf
 from PIL import Image
 
-
-# --------------------------------------------------
-# PROJECT PATHS
-# --------------------------------------------------
-
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
-MODEL_PATH = ROOT_DIR / "models" / "best_mobilenetv2_finetuned.keras"
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
-CLASS_MAPPING_PATH = (
-    ROOT_DIR / "data" / "processed" /
-    "plantvillage" / "class_mapping.json"
+from src.model_assets import get_asset_path
+
+MODEL_PATH = get_asset_path(
+    "best_mobilenetv2_finetuned.keras",
+    ROOT_DIR / "models" / "best_mobilenetv2_finetuned.keras",
+)
+
+CLASS_MAPPING_PATH = get_asset_path(
+    "class_mapping.json",
+    ROOT_DIR / "data" / "processed" / "plantvillage" / "class_mapping.json",
 )
 
 IMAGE_SIZE = (128, 128)
